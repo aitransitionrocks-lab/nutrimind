@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NutriMind MVP
 
-## Getting Started
+KI-gestützte Ernährungstracking-App mit Foto-Erkennung, Nährwertanalyse und personalisiertem Coaching.
 
-First, run the development server:
+## Tech-Stack
+
+- **Frontend**: Next.js 14+ (App Router), TypeScript (strict), Tailwind CSS
+- **Backend**: Supabase (PostgreSQL, Auth, Storage, Edge Functions)
+- **Vision AI**: Google Gemini 1.5 Flash (primär), OpenAI GPT-4o-mini (Fallback)
+- **Nährwerte**: Edamam Food Database API v2
+- **Coaching**: OpenAI GPT-4o-mini Chat Completions
+- **Monetarisierung**: Amazon Associates Affiliate-Links
+
+## Schnellstart
 
 ```bash
+# Dependencies installieren
+npm install
+
+# Env-Variablen konfigurieren
+cp .env.example .env.local
+# .env.local mit eigenen Keys befüllen
+
+# Dev-Server starten
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Öffne [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Projektstruktur
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+├── app/                  # Next.js App Router (12 Routes)
+├── components/           # UI-Komponenten (Onboarding, Navigation, Reminder)
+├── lib/supabase/         # Supabase Client (Browser, Server, Middleware, Storage)
+├── utils/                # Utility-Funktionen (Metabolism, Nutrients, AI-Helpers)
+├── stores/               # Zustand Stores
+├── types/                # TypeScript Type-Definitionen
+└── hooks/                # Custom React Hooks
 
-## Learn More
+supabase/
+├── functions/            # 5 Edge Functions (Deno)
+└── migrations/           # 9 SQL-Migrationen
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Datenbank
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+5 Tabellen mit Row Level Security:
+- `users` – Profil, BMR/TDEE, Consent
+- `meals` – Mahlzeiten mit JSONB-Nährwerten
+- `well_being` – Wohlbefinden-Scores
+- `recommendations` – KI-Coaching-Reports
+- `notifications` – In-App Reminder
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Scripts
 
-## Deploy on Vercel
+```bash
+npm run dev      # Dev-Server starten
+npm run build    # Production-Build
+npm run test     # Unit-Tests ausführen
+npm run seed     # 14-Tage-Testdaten generieren
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Edge Functions deployen
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+supabase functions deploy analyze-meal-image
+supabase functions deploy resolve-nutrients
+supabase functions deploy generate-coaching-report
+supabase functions deploy schedule-wellbeing-reminder
+supabase functions deploy process-pending-notifications
+```
+
+## Dokumentation
+
+Detaillierte Spezifikationen in:
+- `docs/` – Produktübersicht, Architektur, Datenmodell, API-Integrationen
+- `specs/` – Backend, Frontend, Datenbank, AI-Services
+- `tasks/` – Entwicklungsphasen (6 Phasen)
